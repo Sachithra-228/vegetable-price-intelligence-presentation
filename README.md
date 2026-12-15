@@ -18,14 +18,14 @@ Then go to http://localhost:8000.
 
 | Key | Action |
 |---|---|
-| → / Space / Enter | Next slide |
-| ← | Previous slide |
+| → / Space / Enter, or click the right half of the screen | Next slide |
+| ←, or click the left half of the screen | Previous slide |
 | N | Speaker notes (the script for each slide) |
 | O | Overview of all slides |
 | F | Full screen |
 | Home / End | First / last slide |
 
-The slides fill the whole window and there are no on-screen buttons: use the keys above. On a touch screen, swipe left or right.
+The slides fill the whole window and there are no on-screen buttons. Use the keys above, or click: the right half of the screen goes forward, the left half goes back. Clicks on a chart, button, slider or table row work that part instead. On a touch screen, tap or swipe.
 
 ## Interactive slides
 

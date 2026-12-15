@@ -141,6 +141,15 @@
     else if (k === "Escape") toggleNotes(false);
   });
 
+  /* click the right half of the screen for the next slide, the left half to go back.
+     Clicks on the interactive parts (buttons, charts, slider, rows, cards) do their own job. */
+  const OWN_CLICK = "button, a, input, select, textarea, label, [tabindex], .outage tr, #priceChart, #lossWidget, .chips";
+  stage.addEventListener("click", (e) => {
+    if (e.button !== 0 || e.target.closest(OWN_CLICK)) return;
+    if (String(getSelection() || "").trim()) return;   // the user is selecting text
+    (e.clientX < innerWidth / 2 ? prev : next)();
+  });
+
   /* swipe on touch screens */
   let sx = null;
   stage.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
