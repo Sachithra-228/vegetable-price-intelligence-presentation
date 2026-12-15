@@ -25,7 +25,7 @@ Then go to http://localhost:8000.
 | F | Full screen |
 | Home / End | First / last slide |
 
-On a touch screen, swipe left or right. The timer in the toolbar starts on the first move; click it to reset.
+The slides fill the whole window and there are no on-screen buttons: use the keys above. On a touch screen, swipe left or right.
 
 ## Interactive slides
 

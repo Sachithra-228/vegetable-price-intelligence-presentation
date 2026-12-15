@@ -62,7 +62,7 @@ window.NOTES = [
   "time": "0:50",
   "say": [
    "So our big question is: how can AI give farmers harvest-time guidance they can trust?",
-   "Now, we know “there is no app for this” is not a research gap. Our gap is different. We show where existing methods fail in this situation, and we fix them.",
+   "Our gap is not “there is no app”. We show where today’s methods fail for Sri Lankan farmers, and we fix them.",
    "That gives us four problems, one for each of us. Price ranges that react too late. News that has only been studied in English. Advice that forgets other farmers. And numbers in answers that nobody checks."
   ],
   "ask": null

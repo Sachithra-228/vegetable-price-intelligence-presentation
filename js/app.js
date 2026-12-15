@@ -18,10 +18,18 @@
   const revealTimers = [];   // timers for the automatic point-by-point reveal
   let cur = 0;
 
-  /* ---------- scaling ---------- */
+  /* ---------- scaling: fill the whole window ----------
+     The design is 1920 x 1080. The stage takes the window's shape, and the extra
+     space goes to the slide padding (--ex, --ey), so photos and colours reach every
+     edge while the content stays centred. */
   function fit() {
-    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
-    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+    const vw = innerWidth, vh = innerHeight;
+    const W = Math.max(1920, (1080 * vw) / vh), H = Math.max(1080, (1920 * vh) / vw);
+    stage.style.width = W + "px";
+    stage.style.height = H + "px";
+    stage.style.setProperty("--ex", (W - 1920) / 2 + "px");
+    stage.style.setProperty("--ey", (H - 1080) / 2 + "px");
+    stage.style.transform = `scale(${vw / W})`;
   }
   addEventListener("resize", fit);
   fit();
@@ -47,7 +55,6 @@
     history.replaceState(null, "", "#" + (i + 1));
     updateUI();
     if (enter[sl.id]) enter[sl.id](sl);
-    startTimer();
   }
   /* points appear by themselves; a key press first finishes the reveal, then moves on */
   function next() {
@@ -59,15 +66,13 @@
     if (cur > 0) go(cur - 1, { allShown: true });
   }
 
-  /* ---------- toolbar, progress, notes ---------- */
-  const bar = $("#bar"), notes = $("#notes"), overview = $("#overview");
+  /* ---------- progress, notes ---------- */
+  const notes = $("#notes"), overview = $("#overview");
   function updateUI() {
     const n = NOTES[cur] || {};
-    $("#count").textContent = `${cur + 1} / ${slides.length}`;
     $("#progress i").style.width = `${((cur + 1) / slides.length) * 100}%`;
     $("#progress i").style.background = n.color || "#E8793A";
-    $("#who i").style.background = n.color || "#E8793A";
-    $("#who b").textContent = n.name || "";
+    document.title = `${cur + 1}/${slides.length} · ${n.title || ""} · KND_CDAP_IT_9`;
     if (!notes.hidden) fillNotes();
     $$(".thumb", overview).forEach((t, k) => t.classList.toggle("cur", k === cur));
   }
@@ -82,7 +87,6 @@
   }
   function toggleNotes(force) {
     notes.hidden = force === undefined ? !notes.hidden : !force;
-    $("#notesBtn").classList.toggle("on", !notes.hidden);
     if (!notes.hidden) fillNotes();
   }
 
@@ -111,7 +115,6 @@
   }
   function toggleOverview(force) {
     overview.hidden = force === undefined ? !overview.hidden : !force;
-    $("#gridBtn").classList.toggle("on", !overview.hidden);
     if (!overview.hidden) { buildOverview(); requestAnimationFrame(sizeThumbs); updateUI(); }
   }
   addEventListener("resize", () => { if (!overview.hidden) sizeThumbs(); });
@@ -121,24 +124,7 @@
     else document.exitFullscreen?.();
   }
 
-  /* timer starts at the first move */
-  let t0 = null, timerId = null;
-  function startTimer() {
-    if (t0 !== null || cur === 0) return;
-    t0 = Date.now();
-    timerId = setInterval(() => {
-      const s = Math.floor((Date.now() - t0) / 1000);
-      $("#timerBtn").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-    }, 500);
-  }
-  $("#timerBtn").addEventListener("click", () => { clearInterval(timerId); t0 = null; $("#timerBtn").textContent = "00:00"; });
-
-  $("#prevBtn").addEventListener("click", prev);
-  $("#nextBtn").addEventListener("click", next);
-  $("#notesBtn").addEventListener("click", () => toggleNotes());
   $("#notesClose").addEventListener("click", () => toggleNotes(false));
-  $("#gridBtn").addEventListener("click", () => toggleOverview());
-  $("#fsBtn").addEventListener("click", toggleFull);
 
   addEventListener("keydown", (e) => {
     if (e.target.closest("input, textarea, select")) return;
@@ -153,7 +139,6 @@
     else if (k === "o" || k === "O") toggleOverview();
     else if (k === "f" || k === "F") toggleFull();
     else if (k === "Escape") toggleNotes(false);
-    hintGone();
   });
 
   /* swipe on touch screens */
@@ -166,18 +151,13 @@
     sx = null;
   });
 
-  /* hide the toolbar when the mouse rests */
+  /* hide the mouse pointer when it rests */
   let idle;
-  function wake() {
-    bar.classList.remove("hide");
+  addEventListener("mousemove", () => {
+    document.body.classList.remove("idle");
     clearTimeout(idle);
-    idle = setTimeout(() => { if (!bar.matches(":hover")) bar.classList.add("hide"); }, 2600);
-  }
-  addEventListener("mousemove", wake);
-  wake();
-  const hint = $("#hint");
-  function hintGone() { hint.classList.add("gone"); }
-  setTimeout(hintGone, 6000);
+    idle = setTimeout(() => document.body.classList.add("idle"), 2500);
+  });
 
   /* ---------- slide 3: real WFP price chart ---------- */
   const MONTHS = ["2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02",
