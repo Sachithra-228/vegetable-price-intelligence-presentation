@@ -39,6 +39,13 @@ On a touch screen, swipe left or right. The timer in the toolbar starts on the f
 | 13 · Component 3 | Move the cost slider and choose α to see when a crop is advised |
 | 15 · Component 4 | Watch the unsupported price get caught and replaced |
 
+## Presenting tips
+
+- Press **N** to open the script for the current slide. Each member reads only their own part.
+- Points on a slide appear one after another by themselves. Press → once to show them all at once, and again to move on.
+- Open slide 3, 13 or 15 a few seconds early so the animation is ready when you start talking.
+- Press **F** for full screen before the panel starts.
+
 ## Team
 
 | | Member | Component |
