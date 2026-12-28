@@ -9,24 +9,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/roadmap.css">
 </head>
 <body data-page="roadmap.html">
 <header class="nav" id="nav"></header>
 <main>
-<section class="head"><div class="wrap">
-  <h1>Roadmap</h1>
-  <p class="lead">Five milestones. Under each one, a branch for every member shows what that member must finish.</p>
-  <div class="picks" id="who" style="margin-top:22px" role="group" aria-label="Show tasks for"></div>
-  <ol class="road" id="road"></ol>
-</div></section>
-<section class="rule" id="weeks"><div class="wrap">
+<section class="field" id="field">
+  <div class="wrap rhead">
+    <h1>Roadmap</h1>
+    <div id="about" aria-live="polite"></div>
+    <div class="side"><div class="picks" id="who" role="group" aria-label="Show tasks for"></div><p id="mats"></p></div>
+  </div>
+  <div class="beds"><svg id="scene" aria-hidden="true"></svg><div class="wrap"><div id="stops" role="tablist" aria-label="Milestones"></div></div></div>
+  <div class="soil"><div class="wrap"><ul id="cards"></ul></div></div>
+  <svg id="roots" aria-hidden="true"></svg>
+</section>
+<section id="weeks"><div class="wrap">
   <h2>The first six weeks after approval</h2>
-  <p class="lead">Every member starts with placeholder data where needed, so nobody waits for another part.</p>
-  <div class="scroll" tabindex="0" role="region" aria-label="Six-week plan"><table class="grid" id="weekTable"></table></div>
+  <p class="lead">Choose a week to see what each member is working on. Members start with placeholder data where needed, so nobody waits for another part.</p>
+  <div id="plan"></div>
 </div></section>
 </main>
 <footer><div class="wrap"><span id="footGroup"></span><span>IT4010 Research Project, SLIIT</span></div></footer>
 <script src="js/project.js"></script>
 <script src="js/site.js"></script>
+<script src="js/roadmap.js"></script>
 </body>
 </html>

@@ -50,26 +50,6 @@
 
   window.SITE = { $, $$, code, picker, params };
 
-  /* ---------- roadmap ---------- */
-  if ($("#road")) {
-    const ids = ["C1", "C2", "C3", "C4"];
-    picker($("#who"), [["all", "All members"], ...ids.map((id) => [id, `${id} · ${C[id].member}`, id])], "all", (who) => {
-      $("#road").innerHTML = P.milestones.map((m, i) => {
-        const limb = (id, cls, name) => `<li class="limb ${cls}">${cls ? code(cls) : ""}<span class="n">${name}</span><ul>${m.tasks[id].map((t) => `<li>${t}</li>`).join("")}</ul></li>`;
-        const shown = who === "all" ? ids : [who];
-        const limbs = m.tasks.all ? limb("all", "", "All members") : shown.map((id) => limb(id, id, C[id].short)).join("");
-        return `<li class="stage ${m.state}" id="${m.id}"><span class="dot">${i + 1}</span>
-          <div class="t"><h2>${m.name}</h2><span class="d">${m.date || "Date to be confirmed"}</span></div>
-          <p class="goal">${m.goal}${m.result ? ` ${m.result}` : ""}</p>
-          ${m.materials.length ? `<div class="mat">${m.materials.map(([t, u]) => `<a href="${u}">${t}</a>`).join("")}</div>` : ""}
-          <ul class="limbs ${m.tasks.all || shown.length === 1 ? "one" : ""}">${limbs}</ul></li>`;
-      }).join("");
-      $("#weekTable").innerHTML = `<thead><tr><th scope="col">Week</th>${(who === "all" ? ids : [who]).map((id) => `<th scope="col">${code(id)} ${C[id].short}</th>`).join("")}</tr></thead><tbody>` +
-        P.weeks.map(([w, t]) => `<tr><th scope="row">${w}</th>${(who === "all" ? ids : [who]).map((id) => `<td>${t[id]}</td>`).join("")}</tr>`).join("") + "</tbody>";
-    });
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  }
-
   /* ---------- data map ---------- */
   if ($("#map")) {
     const map = $("#map"), info = $("#info");
