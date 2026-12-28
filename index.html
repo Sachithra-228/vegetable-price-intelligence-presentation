@@ -8,45 +8,65 @@
 <script>
 /* Old slide links such as /#10 still open the right slide. */
 if (/^#\d{1,2}$/.test(location.hash)) location.replace("taf.html" + location.hash);
+/* Loading screen: on a first visit or a reload, not when coming back from another page of the site. */
+else if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+  (performance.getEntriesByType("navigation")[0]?.type === "reload" || !document.referrer.startsWith(location.origin))) {
+  document.documentElement.classList.add("intro");
+  setTimeout(() => document.documentElement.classList.remove("intro"), 4500); /* never stay stuck */
+}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313201A'/%3E%3Cpath d='M5 23l7-13 6 9 9-6' fill='none' stroke='%23E8793A' stroke-width='3.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;700&display=swap">
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
 </head>
 <body data-page="index.html">
+<div id="loader" aria-hidden="true"><svg></svg><p class="ln">Vegetable Price Intelligence</p><p class="lm"><b></b><span>Real carrot prices, month by month</span></p></div>
 <header class="nav" id="nav"></header>
 <main>
-<section class="hero"><div class="wrap">
-  <div class="top">
-    <h1>Know the harvest price before you plant</h1>
-    <div>
+<section class="hero" id="hero">
+  <canvas id="hills" aria-hidden="true"></canvas>
+  <div class="wrap top">
+    <div class="say">
+      <h1>Know the harvest price before you plant</h1>
       <p class="si" lang="si">වගා කරන්න කලින් අස්වැන්නේ මිල දැනගන්න</p>
-      <p class="txt">A research project for Sri Lankan vegetable farmers: price ranges at harvest time, warnings before a glut, and checked answers in Sinhala.</p>
-      <div class="cta"><a class="btn fill" href="data.html">See the data map</a><a class="btn" href="roadmap.html">See the roadmap</a></div>
+      <p class="txt">A research project for vegetable farmers in Sri Lanka.</p>
+      <div class="cta"><a class="btn fill" href="#parts">See how it works</a><a class="btn" href="data.html">Data map</a></div>
+    </div>
+    <div class="read">
+      <div class="picks" id="crops" role="group" aria-label="Vegetable"></div>
+      <p class="chg" id="chg"></p>
+      <p id="chgText"></p>
     </div>
   </div>
-  <div class="plant" id="plant"></div>
-</div></section>
+  <div class="tag plantTag" id="tagP" aria-hidden="true"></div>
+  <div class="tag harvTag" id="tagH" aria-hidden="true"></div>
+  <div class="ground">
+    <input id="when" type="range" min="0" value="0" aria-label="Planting month">
+    <p class="wrap">Each hill is the real monthly price of one vegetable. Move across to change the planting month; harvest is three months later. Source: WFP food prices.</p>
+  </div>
+</section>
 
 <section class="dark" id="parts"><div class="wrap">
-  <h2>Four parts, each feeding the next</h2>
-  <p class="lead">Each part is one member's research. Only the second part forecasts prices; the others feed it or use it.</p>
-  <ol class="chain" id="chain"></ol>
+  <h2>From a news story to an answer a farmer can trust</h2>
+  <p class="lead">Four parts, one per member. Each part feeds the next. Try them below; the values are examples, not results.</p>
+  <div class="stack" id="stack"></div>
 </div></section>
 
-<section id="language"><div class="wrap split">
-  <div>
-    <h2>Sinhala comes first</h2>
+<section id="language"><div class="wrap">
+  <div class="twoheads">
+    <div><h2>Sinhala comes first</h2><p class="lead">Most farmers use Sinhala, so it is the main language of the system. The other languages follow the datasets.</p></div>
     <p class="lead" lang="si">අපේ ප්‍රධාන පරිශීලකයන් වන ගොවීන් වැඩිපුරම පාවිච්චි කරන්නේ සිංහල. ඒ නිසා පද්ධතියේ ප්‍රධාන භාෂාව සිංහල.</p>
-    <p class="lead">Most farmers use Sinhala, so it is the main language of the system. The other languages follow the datasets, and the final list is set when the datasets are fixed.</p>
   </div>
-  <table class="langs" id="langs"></table>
+  <div class="langbar"><div class="picks" id="langPicks" role="group" aria-label="Language"></div><p id="langCount" aria-live="polite"></p></div>
+  <ul class="sets" id="sets"></ul>
 </div></section>
 
 <section class="rule" id="milestones"><div class="wrap">
   <h2>Where the project is now</h2>
-  <ol class="strip" id="strip"></ol>
+  <div class="path" id="path" role="tablist" aria-label="Milestones"></div>
+  <div class="mile" id="mile" role="tabpanel" tabindex="0"></div>
 </div></section>
 
 <section class="photo" id="team"><div class="wrap">
@@ -60,5 +80,6 @@ if (/^#\d{1,2}$/.test(location.hash)) location.replace("taf.html" + location.has
 <script src="js/project.js"></script>
 <script src="js/prices.js"></script>
 <script src="js/site.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

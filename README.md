@@ -6,7 +6,7 @@ It is plain HTML, CSS and JavaScript. There is no build step and nothing to inst
 
 | Page | What it shows |
 |---|---|
-| `index.html` | Home: real price chart, the four parts, languages, milestones, team |
+| `index.html` | Home: loading screen, price hills (real WFP prices), four small demos, languages, milestones, team |
 | `roadmap.html` | Milestones, with a branch of tasks for each member, and the first six weeks |
 | `data.html` | Data map: datasets, parameters, and what each member passes to the others |
 | `taf.html` | The 17 TAF slides. Old links such as `/#10` still open the right slide |
@@ -99,7 +99,9 @@ index.html, roadmap.html, data.html   project pages
 taf.html          all 17 slides
 css/site.css      design of the project pages
 js/project.js     all project facts (edit this one)
-js/site.js        draws the project pages
+js/site.js        navbar, roadmap and data map
+js/home.js        home page: loading screen, price hills and demos
+css/home.css      design of the home page
 js/prices.js      WFP price data for the charts
 css/deck.css      slide design
 css/web.css       player, toolbar, notes and interactive parts

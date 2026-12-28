@@ -35,6 +35,8 @@
     if (e.key !== "Escape") return;
     if (!menu.hidden) { setMenu(false); dd.focus(); } else setNav(false);
   });
+  const edge = () => nav.classList.toggle("stuck", scrollY > 8);
+  addEventListener("scroll", edge, { passive: true }); edge();
   $("#footGroup").textContent = `Group ${P.group}`;
 
   /* one-of-many buttons */
@@ -46,59 +48,7 @@
     return pick;
   }
 
-  /* ---------- home ---------- */
-  if ($("#plant")) {
-    const W = window.WFP, GAP = 3, M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const label = (i) => `${M[+W.months[i].slice(5) - 1]} ${W.months[i].slice(0, 4)}`;
-    const last = W.months.length - 1 - GAP;
-    const box = $("#plant");
-    box.innerHTML = `<div class="bar"><h3>The price when you plant, and when you harvest</h3><div class="picks" role="group" aria-label="Vegetable"></div></div>
-      <output for="when"></output><svg role="img" aria-label="Monthly retail price chart"></svg>
-      <input id="when" type="range" min="0" max="${last}" value="${W.months.indexOf("2024-01")}" aria-label="Planting month">
-      <p class="src">Slide to change the planting month. Harvest is shown three months later; real crops take two to four. Source: WFP food prices, monthly median retail price, Rs per kg.</p>`;
-    const svg = $("svg", box), range = $("input", box), out = $("output", box);
-    let crop = W.series[0];
-    const draw = () => {
-      const w = svg.clientWidth, h = svg.clientHeight, L = 8, R = w < 600 ? 34 : 70, T = 34, B = 26, i = +range.value, j = i + GAP;
-      const top = Math.ceil(Math.max(...crop.v) / 200) * 200;
-      const x = (k) => L + (k / (W.months.length - 1)) * (w - L - R), y = (v) => T + (1 - v / top) * (h - T - B);
-      const pt = (k, name, col, dy) => {
-        const near = x(k) > w - 130;
-        return `<circle cx="${x(k)}" cy="${y(crop.v[k])}" r="8" fill="${col}" stroke="#fff" stroke-width="3"/>
-        <text x="${x(k) + (near ? -14 : 14)}" y="${y(crop.v[k]) + dy}" text-anchor="${near ? "end" : "start"}" font-size="16" font-weight="700" fill="${col}" stroke="#fff" stroke-width="5" paint-order="stroke">${name} Rs ${crop.v[k].toLocaleString()}</text>`;
-      };
-      const step = w < 600 ? 9 : 3;
-      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-      svg.innerHTML = `<rect x="${x(i)}" y="${T - 14}" width="${x(j) - x(i)}" height="${h - T - B + 14}" fill="#F3E3D6"/>` +
-        [0, top / 2, top].map((v) => `<line x1="${L}" x2="${w - R}" y1="${y(v)}" y2="${y(v)}" stroke="#E4DFD1"/><text x="${w}" y="${y(v) + 5}" text-anchor="end" font-size="14" fill="#4F5B53">${v}</text>`).join("") +
-        W.months.map((_, k) => (k % step ? "" : `<text x="${x(k)}" y="${h - 5}" font-size="14" fill="#4F5B53" text-anchor="${k ? "middle" : "start"}">${w < 600 ? label(k).replace(" 20", " '") : label(k)}</text>`)).join("") +
-        `<polyline points="${crop.v.map((v, k) => `${x(k)},${y(v)}`).join(" ")}" fill="none" stroke="#13201A" stroke-width="2.6" stroke-linejoin="round"/>` +
-        pt(i, "Plant", "#13201A", -12) + pt(j, "Harvest", "#B8481A", crop.v[j] > crop.v[i] ? -14 : Math.min(28, h - B - 5 - y(crop.v[j])));
-      range.style.width = `${(last / (W.months.length - 1)) * (w - L - R) + 16}px`;
-      const a = crop.v[i], b = crop.v[j], pc = Math.round(Math.abs(b - a) / a * 100);
-      const change = pc === 0 ? "about the same price" : `<b>${pc}% ${b < a ? "less" : "more"}</b>`;
-      out.innerHTML = `Plant in ${label(i)}, when ${crop.name.toLowerCase()} costs Rs ${a.toLocaleString()} per kg. By ${label(j)} it costs Rs ${b.toLocaleString()}: ${change}.`;
-      range.setAttribute("aria-valuetext", label(i));
-    };
-    range.addEventListener("input", draw);
-    const drag = (e) => {
-      const r = svg.getBoundingClientRect(), R = r.width < 600 ? 34 : 70;
-      range.value = Math.round((e.clientX - r.left - 8) / (r.width - 8 - R) * (W.months.length - 1)); draw();
-    };
-    svg.addEventListener("pointerdown", (e) => { svg.setPointerCapture(e.pointerId); drag(e); });
-    svg.addEventListener("pointermove", (e) => { if (e.buttons) drag(e); });
-    picker($(".picks", box), W.series.map((s) => [s.name, s.name]), "Carrot", (v) => { crop = W.series.find((s) => s.name === v); draw(); });
-    addEventListener("resize", draw);
-
-    $("#chain").innerHTML = ORDER.map((id) => `<li class="${id}"><h3>${C[id].short}</h3><p>${C[id].plain}</p><p lang="si">${C[id].si}</p>
-      <p class="who"><b>${id} · ${C[id].member}</b>Judged by: ${C[id].metric}</p><a href="data.html?c=${id}#tree">Its datasets</a></li>`).join("");
-    const by = (l) => P.datasets.filter((d) => d.lang.includes(l)).map((d) => d.name).join(", ");
-    $("#langs").innerHTML = ["si", "en", "sg"].map((l) => `<tr><th scope="row">${P.languages[l]}</th><td>${by(l)}</td></tr>`).join("") +
-      `<tr><th scope="row">No language</th><td>Weather, exchange rate, fuel and road data are numbers only.</td></tr>`;
-    $("#strip").innerHTML = P.milestones.map((m) => `<li class="${m.state}"><a href="roadmap.html#${m.id}"><h3>${m.name}</h3><p>${m.date || "Date to be confirmed"}</p><p>${m.state === "now" ? m.result : m.goal}</p></a></li>`).join("");
-    $("#people").innerHTML = ["C1", "C2", "C3", "C4"].map((id) => `<div class="${id}"><b>${C[id].member}</b>${C[id].reg}<br>${id}: ${C[id].short}</div>`).join("");
-    $("#sup").textContent = `Supervisor: ${P.supervisor}. Co-supervisor: ${P.coSupervisor}.`;
-  }
+  window.SITE = { $, $$, code, picker, params };
 
   /* ---------- roadmap ---------- */
   if ($("#road")) {
@@ -180,7 +130,7 @@
     map.addEventListener("pointerleave", () => light(sel));
     show(null); lines();
     new ResizeObserver(lines).observe(map);
-    document.fonts?.ready.then(lines);
+    document.fonts?.addEventListener("loadingdone", lines);
 
     /* tree for one component */
     const leaf = (name, why, share, body, id) => `<details class="leaf"><summary><b>${name}</b><span class="w">${why}</span><span class="share">${share}</span></summary><div class="in">${body}</div></details>`;
@@ -205,6 +155,14 @@
         P.datasets.filter((d) => l === "all" || d.lang.includes(l)).map((d) => `<tr><th scope="row">${d.name}</th>${["C1", "C2", "C3", "C4"].map((c) => `<td class="m">${d.use[c] ? code(c) : ""}</td>`).join("")}<td>${langText(d)}</td><td>${d.years}</td><td>${d.backup}</td><td class="${STATUS[d.status][0]}">${STATUS[d.status][1]}</td></tr>`).join("") + "</tbody>";
     });
     $("#openList").innerHTML = P.open.map(([t, d, w]) => `<li><h3>${t}</h3><p>${d}</p><small>${w}</small></li>`).join("");
+    /* data.html?d=harti opens one dataset */
+    const one = P.datasets.find((d) => d.id === new URLSearchParams(location.search).get("d"));
+    if (one && map.offsetWidth) { sel = one.id; show(sel); light(sel); }
+    else if (one) {
+      $(`#tabs [data-v="${usedBy(one)[0]}"]`).click();
+      const l = $$(".leaf").find((x) => $("b", x).textContent === one.name);
+      l.open = true; l.scrollIntoView({ block: "center" });
+    }
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }
 })();
