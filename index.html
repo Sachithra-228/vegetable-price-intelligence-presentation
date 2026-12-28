@@ -3,359 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI-Driven Vegetable Price Intelligence · TAF Evaluation · KND_CDAP_IT_9</title>
-<meta name="description" content="Interactive presentation: AI-driven vegetable price intelligence and oversupply early warning for Sri Lankan farmers.">
+<title>Vegetable Price Intelligence · KND_CDAP_IT_9</title>
+<meta name="description" content="Research project: harvest-time price ranges, glut warnings and checked answers in Sinhala for Sri Lankan vegetable farmers.">
+<script>
+/* Old slide links such as /#10 still open the right slide. */
+if (/^#\d{1,2}$/.test(location.hash)) location.replace("taf.html" + location.hash);
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313201A'/%3E%3Cpath d='M5 23l7-13 6 9 9-6' fill='none' stroke='%23E8793A' stroke-width='3.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/deck.css">
-<link rel="stylesheet" href="css/web.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body>
-<div id="progress"><i></i></div>
-<div id="stage"><main id="deck">
-<section id="cover" data-title="Title" class="dark" data-transition="fade">
-<img class="bg zoom" src="assets/img/terraces.jpg" alt="Terraced vegetable fields on the hills of the Nuwara Eliya region, Sri Lanka">
-<div class="shade"></div>
-<div style="flex:1"></div>
-<p class="eyebrow rise" style="--i:0">TAF Evaluation · IT4010</p>
-<h1 class="rise" style="--i:1;width:1400px;font-size:88px">AI-Driven Vegetable Price Intelligence and Oversupply Early Warning for Sri Lankan Farmers</h1>
-<div class="rise" style="--i:2;margin-top:48px;display:flex;align-items:center;gap:24px">
-<div style="width:72px;height:8px;background:#E8793A;border-radius:4px"></div>
-<p style="font-family:'Space Grotesk';font-size:44px;font-weight:700;color:#F7F5EE;letter-spacing:2px">Group KND_CDAP_IT_9</p>
-</div>
-<div style="flex:1"></div>
-<p class="credit" style="left:calc(128px + var(--ex))">Photo: Dinkum, CC BY-SA 3.0, via Wikimedia Commons</p>
-</section>
+<body data-page="index.html">
+<header class="nav" id="nav"></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="top">
+    <h1>Know the harvest price before you plant</h1>
+    <div>
+      <p class="si" lang="si">වගා කරන්න කලින් අස්වැන්නේ මිල දැනගන්න</p>
+      <p class="txt">A research project for Sri Lankan vegetable farmers: price ranges at harvest time, warnings before a glut, and checked answers in Sinhala.</p>
+      <div class="cta"><a class="btn fill" href="data.html">See the data map</a><a class="btn" href="roadmap.html">See the roadmap</a></div>
+    </div>
+  </div>
+  <div class="plant" id="plant"></div>
+</div></section>
 
-<section id="team" data-title="The team" class="dark">
-<p class="eyebrow rise" style="--i:0">The team</p>
-<h2 class="rise" style="--i:1">Four members, four research problems, one system</h2>
-<div style="position:relative;margin-top:64px">
-<svg aria-label="" width="1272" height="12" viewBox="0 0 1272 12" style="position:absolute;left:196px;top:94px;width:1272px;height:12px">
-<path d="M0 6 L1272 6" stroke="#4A6355" stroke-width="4" stroke-dasharray="1272" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="1272" to="0" dur="1600ms" begin="0.2s"/></path>
-</svg>
-<div class="grid4" style="gap:32px">
-<div class="pop member" style="--i:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
-<div style="width:200px;height:200px;border-radius:50%;border:8px solid #2F5FB3;background:#1E3128;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-family:'Space Grotesk';font-size:72px;font-weight:700;color:#8DB0EC">NA</p></div>
-<p class="pill" style="align-self:center;margin-top:16px;background:#2F5FB3;color:#F7F5EE">C1 · LEADER</p>
-<h3 style="font-size:30px">N.M. Ariyathilake</h3>
-<p class="small">IT23707122</p>
-<p style="font-size:26px;color:#F7F5EE">Price forecasting</p>
-</div>
-<div class="pop member" style="--i:3;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
-<div style="width:200px;height:200px;border-radius:50%;border:8px solid #7146A8;background:#1E3128;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-family:'Space Grotesk';font-size:72px;font-weight:700;color:#B796E0">RM</p></div>
-<p class="pill" style="align-self:center;margin-top:16px;background:#7146A8;color:#F7F5EE">C2</p>
-<h3 style="font-size:30px">R.M.P.P. Madawela</h3>
-<p class="small">IT23555426</p>
-<p style="font-size:26px;color:#F7F5EE">Sinhala-English news events</p>
-</div>
-<div class="pop member" style="--i:4;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
-<div style="width:200px;height:200px;border-radius:50%;border:8px solid #E8793A;background:#1E3128;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-family:'Space Grotesk';font-size:72px;font-weight:700;color:#E8793A">DA</p></div>
-<p class="pill" style="align-self:center;margin-top:16px;background:#B8481A;color:#F7F5EE">C3</p>
-<h3 style="font-size:30px">A.A.P. Diwyanjalee Amarasinghe</h3>
-<p class="small">IT23684980</p>
-<p style="font-size:26px;color:#F7F5EE">Glut warning and crop advice</p>
-</div>
-<div class="pop member" style="--i:5;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
-<div style="width:200px;height:200px;border-radius:50%;border:8px solid #2B7A52;background:#1E3128;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-family:'Space Grotesk';font-size:72px;font-weight:700;color:#7FCBA2">TK</p></div>
-<p class="pill" style="align-self:center;margin-top:16px;background:#2B7A52;color:#F7F5EE">C4</p>
-<h3 style="font-size:30px">T.G.C.N. Karunathilaka</h3>
-<p class="small">IT23710610</p>
-<p style="font-size:26px;color:#F7F5EE">Verified advisory agent</p>
-</div>
-</div>
-</div>
-<p class="small rise" style="--i:6;margin-top:48px;text-align:center">Supervisor Ms. Dinusha Premasiri · Co-Supervisor Ms. Sonali Jayarathne</p>
-<p class="pg">02</p>
-<p class="who">N.M. Ariyathilake</p>
-</section>
+<section class="dark" id="parts"><div class="wrap">
+  <h2>Four parts, each feeding the next</h2>
+  <p class="lead">Each part is one member's research. Only the second part forecasts prices; the others feed it or use it.</p>
+  <ol class="chain" id="chain"></ol>
+</div></section>
 
-<section id="problem" data-title="The problem">
-<img class="fade" style="--i:1;position:absolute;right:0;top:0;bottom:0;width:600px;height:100%;object-fit:cover" src="assets/img/market.jpg" alt="A market stall in Galle, Sri Lanka, piled with beans, carrots, leeks, brinjal, tomatoes and cabbage">
-<div style="position:absolute;right:0;bottom:0;width:600px;height:260px;background:linear-gradient(180deg, rgba(19,32,26,0) 0%, rgba(19,32,26,.9) 55%)"></div>
-<p class="eyebrow rise" style="--i:0">The problem · real data</p>
-<h2 class="rise" style="--i:1;width:1100px">Carrot cost six times more in January than in October</h2>
-<div class="fade price-chart" id="priceChart" style="--i:2;position:relative;width:1100px;height:480px;margin-top:24px"></div>
-<p class="small fade" style="--i:4;margin-top:24px;width:1100px">Source: WFP Sri Lanka Food Prices (HDX, CC BY-IGO). Median retail price across 31–36 district markets each month.</p>
-<p class="pg">03</p>
-<p class="credit" style="right:40px;width:520px;bottom:108px;color:#C3D2C7">Photo: Christopher, CC BY 2.0, Wikimedia Commons</p>
-<p class="who" style="color:#F7F5EE;right:40px;width:520px">N.M. Ariyathilake</p>
-</section>
+<section id="language"><div class="wrap split">
+  <div>
+    <h2>Sinhala comes first</h2>
+    <p class="lead" lang="si">අපේ ප්‍රධාන පරිශීලකයන් වන ගොවීන් වැඩිපුරම පාවිච්චි කරන්නේ සිංහල. ඒ නිසා පද්ධතියේ ප්‍රධාන භාෂාව සිංහල.</p>
+    <p class="lead">Most farmers use Sinhala, so it is the main language of the system. The other languages follow the datasets, and the final list is set when the datasets are fixed.</p>
+  </div>
+  <table class="langs" id="langs"></table>
+</div></section>
 
-<section id="cobweb" data-title="Why it repeats" class="dark">
-<img class="bg zoom" src="assets/img/carrot-field.jpg" alt="Rows of young carrot plants on a hillside farm beside the Badulla road, Nuwara Eliya">
-<div class="shade even"></div>
-<p class="eyebrow rise" style="--i:0">Why it repeats · the cobweb cycle</p>
-<h2 class="rise" style="--i:1">Everyone reacts to the same price, so the glut is planted in advance</h2>
-<div class="grid4" style="margin-top:64px">
-<div class="card fragment"><p class="tag">STEP 1</p><p class="big">Rs ↑</p><h3>High price</h3><p>Carrot sells high at Dambulla.</p></div>
-<div class="card fragment"><p class="tag">STEP 2</p><p class="big">+ + +</p><h3>Everyone plants</h3><p>Many districts plant the same crop.</p></div>
-<div class="card fragment"><p class="tag">STEP 3</p><p class="big">Rs ↓</p><h3>Glut and crash</h3><p>Price crashes; 20–40% can be lost.</p></div>
-<div class="card fragment"><p class="tag">STEP 4</p><p class="big">− − −</p><h3>Everyone avoids it</h3><p>Supply falls; the price rises again.</p></div>
-</div>
-<p class="lead fragment" style="margin-top:48px">This is the <span class="accent">cobweb cycle</span> — we aim to break it.</p>
-<p class="pg">04</p>
-<p class="credit" style="left:calc(560px + var(--ex))">Photo: Yercaud-elango, CC BY-SA 4.0, via Wikimedia Commons</p>
-<p class="who">N.M. Ariyathilake</p>
-</section>
+<section class="rule" id="milestones"><div class="wrap">
+  <h2>Where the project is now</h2>
+  <ol class="strip" id="strip"></ol>
+</div></section>
 
-<section id="gap" data-title="Research question and gap" class="tint">
-<p class="eyebrow rise" style="--i:0">Research question</p>
-<h2 class="rise" style="--i:1;width:1600px">How can AI give farmers <span class="accent">trustworthy</span> harvest-time guidance?</h2>
-<div class="grid4" style="margin-top:72px">
-<div class="card bar1 fragment"><p class="tag k1">P1 · C1</p><h3>Ranges in shocks</h3><p>Ranges widen only after errors.</p></div>
-<div class="card bar2 fragment"><p class="tag k2">P2 · C2</p><h3>Sinhala supply news</h3><p>Only English news has been used.</p></div>
-<div class="card bar3 fragment"><p class="tag k3">P3 · C3</p><h3>Advice for many farmers</h3><p>Advice ignores other farmers.</p></div>
-<div class="card bar4 fragment"><p class="tag k4">P4 · C4</p><h3>Checked numbers</h3><p>Numbers in answers are not checked.</p></div>
-</div>
-<p class="pg">05</p>
-<p class="who">N.M. Ariyathilake</p>
-</section>
-
-<section id="system" data-title="The system" class="dark">
-<p class="eyebrow rise" style="--i:0">The system</p>
-<h2 class="rise" style="--i:1">Four components, one pipeline from news to the farmer</h2>
-<div class="row" style="margin-top:64px;align-items:center;gap:20px">
-<div class="card pop sys" tabindex="0" data-name="Public data" data-info="HARTI prices, Open-Meteo weather, Central Bank fuel and rupee, DOA crop data, and Sinhala and English news." style="--i:2;width:254px"><p class="tag">INPUT</p><h3>Public data</h3><p style="font-size:24px">Prices, weather, fuel, news</p></div>
-<x-shape kind="arrow-right" class="fade" style="--i:3;width:56px;height:28px;background:#E8793A"></x-shape>
-<div class="card pop sys" tabindex="0" data-name="C2 · Shock index" data-info="Turns Sinhala and English news into a daily shock score for each crop." style="--i:4;width:254px;border-color:#7146A8"><p class="tag" style="color:#B796E0">C2</p><h3>Shock index</h3><p style="font-size:24px">Events from Sinhala and English news</p></div>
-<x-shape kind="arrow-right" class="fade" style="--i:5;width:56px;height:28px;background:#E8793A"></x-shape>
-<div class="card pop sys" tabindex="0" data-name="C1 · Price ranges" data-info="Forecasts a price range, and widens it early when the shock score rises." style="--i:6;width:254px;border-color:#2F5FB3"><p class="tag" style="color:#8DB0EC">C1</p><h3>Price ranges</h3><p style="font-size:24px">1 week to 4 months ahead</p></div>
-<x-shape kind="arrow-right" class="fade" style="--i:7;width:56px;height:28px;background:#E8793A"></x-shape>
-<div class="card pop sys" tabindex="0" data-name="C3 · Glut warning" data-info="Warns about gluts and spreads planting advice across farmers." style="--i:8;width:254px;border-color:#E8793A"><p class="tag">C3</p><h3>Glut warning</h3><p style="font-size:24px">Risk-limited, spread out</p></div>
-<x-shape kind="arrow-right" class="fade" style="--i:9;width:56px;height:28px;background:#E8793A"></x-shape>
-<div class="card pop sys" tabindex="0" data-name="C4 · Checked answer" data-info="Answers in Sinhala, English or Singlish, and checks every number first." style="--i:10;width:254px;border-color:#2B7A52"><p class="tag" style="color:#7FCBA2">C4</p><h3>Checked answer</h3><p style="font-size:24px">Every number verified</p></div>
-</div>
-<p class="hint fade" style="--i:12;margin-top:28px">Tip: point at a box to see what it does.</p>
-<div class="say rise" style="--i:11;margin-top:56px;background:#1E3128">
-<p class="tag" id="sysTag">WHAT THE FARMER GETS</p>
-<p id="sysText">“Should I plant carrot this Maha?” → a price range at harvest, a glut warning, a planting time and the best market, all checked.</p>
-</div>
-<p class="pg">06</p>
-<p class="who">N.M. Ariyathilake</p>
-</section>
-
-<section id="data" data-title="Data and backups" class="tint">
-<p class="eyebrow rise" style="--i:0">Data</p>
-<h2 class="rise" style="--i:1">All public data, with a backup for every source</h2>
-<table class="rise outage" style="--i:2;margin-top:40px;font-size:28px">
-<tr><th style="width:30%">Data</th><th style="width:38%">Main source</th><th style="width:32%">Backup</th></tr>
-<tr><td><b>Vegetable prices</b></td><td>HARTI weekly bulletins</td><td>CBSL daily report, WFP</td></tr>
-<tr><td><b>Weather</b></td><td>Open-Meteo</td><td>NASA POWER</td></tr>
-<tr><td><b>Fuel and rupee</b></td><td>Central Bank (CBSL)</td><td>Ceypetco</td></tr>
-<tr><td><b>Crop area and cost</b></td><td>Dept. of Agriculture</td><td>DCS tables</td></tr>
-<tr><td><b>News</b></td><td>Sinhala and English sites</td><td>GDELT</td></tr>
-<tr><td><b>Transport</b></td><td>OpenStreetMap, lorry rates</td><td>Diesel × km</td></tr>
-</table>
-<p class="hint fade" style="--i:3;margin-top:20px">Tip: click a row to switch off its main source.</p>
-<p class="lead rise" style="--i:3;margin-top:16px">No source? Keep the last value, flag it, and tell the farmer.</p>
-<p class="pg">07</p>
-<p class="who">N.M. Ariyathilake</p>
-</section>
-
-<section id="c1-intro" data-title="Component 1: question and novelty" class="dark" data-transition="fade">
-<div class="row" style="gap:48px;align-items:center">
-<p class="cnum pop" style="--i:0;width:300px;color:#8DB0EC">01</p>
-<div style="width:1316px"><p class="eyebrow rise" style="--i:1;color:#8DB0EC;margin-bottom:12px">Component 01 · N.M. Ariyathilake</p><h2 class="rise" style="--i:2;font-size:56px">Shock-Aware Multi-Source Probabilistic Price Forecasting</h2></div>
-</div>
-<div class="say rise" style="--i:3;margin-top:36px;background:#1E3128;border-left:10px solid #2F5FB3;padding:24px 36px"><p class="tag" style="color:#8DB0EC">RESEARCH QUESTION</p><p style="font-size:26px">Can conditioning adaptive conformal prediction on a news shock signal keep forecast ranges reliable during supply shocks, without making them too wide?</p></div>
-<div class="row" style="margin-top:36px;gap:56px;align-items:flex-start">
-<table class="rise" style="--i:4;width:1000px;font-size:26px">
-<tr><th style="width:48%">Existing work</th><th style="width:52%">Where it falls short</th></tr>
-<tr><td><b>Weerasekara et al. [3]</b></td><td>One number, ~1 week ahead</td></tr>
-<tr><td><b>Navaratnalingam et al. [7]</b></td><td>Point forecasts only</td></tr>
-<tr><td><b>ACI [25], EnbPI [26]</b></td><td>Adapt only after errors</td></tr>
-<tr><td><b>Conformal PID [27]</b></td><td>No outside signal</td></tr>
-</table>
-<div style="width:608px;display:flex;flex-direction:column;gap:28px">
-<p class="fade" style="--i:5;font-family:'Space Grotesk';font-size:24px;font-weight:700;letter-spacing:3px;color:#E8793A">DECISION METRICS</p>
-<div class="metric main fragment"><h3>Coverage in shock periods</h3></div><div class="metric fragment"><h3>Width in calm periods</h3></div><div class="metric fragment"><h3>MAE / MAPE per horizon</h3></div>
-</div>
-</div>
-<p class="pg">08</p>
-<p class="who">N.M. Ariyathilake</p>
-</section>
-
-<section id="c1-method" data-title="Component 1: how it works">
-<p class="eyebrow rise" style="--i:0;color:#2F5FB3">Component 01 · how it works</p>
-<h2 class="rise" style="--i:1">Widen the range when the shock is reported, not after the misses</h2>
-<div class="row" style="margin-top:48px;gap:56px">
-<div style="width:820px;display:flex;flex-direction:column;gap:32px">
-<div class="fragment"><h3><span class="k1">1</span> · Weekly multi-source dataset</h3><p class="small" style="font-size:26px">Prices, weather, fuel, rupee, news</p></div>
-<div class="fragment"><h3><span class="k1">2</span> · Forecasting models</h3><p class="small" style="font-size:26px">SARIMAX, LightGBM, TFT</p></div>
-<div class="fragment"><h3><span class="k1">3</span> · News-conditioned conformal step</h3><p class="small" style="font-size:26px">Range adapts faster when the shock is high</p></div>
-<div class="fragment"><h3><span class="k1">4</span> · Shock-period evaluation</h3><p class="small" style="font-size:26px">Calm weeks vs real shocks (2022)</p></div>
-</div>
-<div class="fade" style="--i:2;position:relative;width:788px;height:520px;background:#FBFAF6;border:2px solid #D4CFC0;border-radius:20px">
-<svg aria-label="Illustration: a price line that spikes after week 20. A grey ACI band stays narrow until the spike has started and misses it; a blue news-conditioned band widens when the shock is reported and covers the spike." width="760" height="420" viewBox="0 -30 760 470" style="position:absolute;left:14px;top:60px;width:760px;height:420px">
-<path d="M40.0 248.5 L57.5 248.5 L75.0 242.3 L92.5 237.1 L110.0 233.7 L127.5 232.7 L145.0 234.1 L162.5 237.8 L180.0 243.2 L197.5 249.4 L215.0 255.5 L232.5 260.5 L250.0 263.6 L267.5 264.3 L285.0 262.5 L302.5 258.5 L320.0 252.9 L337.5 246.7 L355.0 240.7 L372.5 235.9 L390.0 213.8 L407.5 194.2 L425.0 164.6 L442.5 122.4 L460.0 69.5 L477.5 16.5 L495.0 -17.8 L512.5 -15.7 L530.0 25.7 L547.5 90.9 L565.0 155.7 L582.5 202.6 L600.0 227.5 L617.5 236.1 L635.0 236.4 L652.5 234.1 L670.0 232.6 L687.5 233.2 L705.0 236.0 L722.5 240.8 L740.0 246.8 L740.0 316.5 L722.5 310.5 L705.0 305.7 L687.5 302.9 L670.0 302.5 L652.5 304.6 L635.0 308.6 L617.5 312.9 L600.0 314.1 L582.5 308.1 L565.0 292.4 L547.5 271.0 L530.0 256.1 L512.5 260.3 L495.0 285.7 L477.5 320.0 L460.0 345.5 L442.5 352.7 L425.0 344.7 L407.5 330.8 L390.0 319.3 L372.5 305.6 L355.0 310.3 L337.5 316.3 L320.0 322.6 L302.5 328.2 L285.0 332.2 L267.5 333.9 L250.0 333.2 L232.5 330.1 L215.0 325.2 L197.5 319.1 L180.0 312.9 L162.5 307.5 L145.0 303.8 L127.5 302.3 L110.0 303.4 L92.5 306.8 L75.0 312.0 L57.5 318.2 L40.0 318.2 Z" fill="#2F5FB3" opacity="0.22" class="band-ours"/>
-<path d="M40.0 248.5 L57.5 248.5 L75.0 242.3 L92.5 237.1 L110.0 233.7 L127.5 232.7 L145.0 234.1 L162.5 237.8 L180.0 243.2 L197.5 249.4 L215.0 255.5 L232.5 260.5 L250.0 263.6 L267.5 264.3 L285.0 262.5 L302.5 258.5 L320.0 252.9 L337.5 246.7 L355.0 240.7 L372.5 235.9 L390.0 231.7 L407.5 227.7 L425.0 219.8 L442.5 202.7 L460.0 172.7 L477.5 133.4 L495.0 99.2 L512.5 46.7 L530.0 42.9 L547.5 59.8 L565.0 85.1 L582.5 109.7 L600.0 131.8 L617.5 153.3 L635.0 174.5 L652.5 193.8 L670.0 209.5 L687.5 221.5 L705.0 230.8 L722.5 238.8 L740.0 246.1 L740.0 317.2 L722.5 312.5 L705.0 310.9 L687.5 314.5 L670.0 325.7 L652.5 345.0 L635.0 370.5 L617.5 395.6 L600.0 409.7 L582.5 401.0 L565.0 363.0 L547.5 302.1 L530.0 238.9 L512.5 197.9 L495.0 168.8 L477.5 203.1 L460.0 242.3 L442.5 272.4 L425.0 289.5 L407.5 297.3 L390.0 301.4 L372.5 305.6 L355.0 310.3 L337.5 316.3 L320.0 322.6 L302.5 328.2 L285.0 332.2 L267.5 333.9 L250.0 333.2 L232.5 330.1 L215.0 325.2 L197.5 319.1 L180.0 312.9 L162.5 307.5 L145.0 303.8 L127.5 302.3 L110.0 303.4 L92.5 306.8 L75.0 312.0 L57.5 318.2 L40.0 318.2 Z" fill="none" stroke="#7A7F78" stroke-width="3" stroke-dasharray="8 6" class="band-aci"/>
-<path d="M390 -30 L390 420" stroke="#B8481A" stroke-width="3" stroke-dasharray="4 6"/>
-<path d="M40.0 283.3 L57.5 277.2 L75.0 272.0 L92.5 268.6 L110.0 267.5 L127.5 268.9 L145.0 272.6 L162.5 278.0 L180.0 284.3 L197.5 290.3 L215.0 295.3 L232.5 298.4 L250.0 299.1 L267.5 297.3 L285.0 293.3 L302.5 287.8 L320.0 281.5 L337.5 275.5 L355.0 270.8 L372.5 266.6 L390.0 262.5 L407.5 254.6 L425.0 237.6 L442.5 207.5 L460.0 168.2 L477.5 134.0 L495.0 122.3 L512.5 140.9 L530.0 181.0 L547.5 224.0 L565.0 255.3 L582.5 270.8 L600.0 274.5 L617.5 272.5 L635.0 269.4 L652.5 267.6 L670.0 268.0 L687.5 270.9 L705.0 275.6 L722.5 281.6 L740.0 287.9" fill="none" stroke="#13201A" stroke-width="5" stroke-dasharray="1200" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="1200" to="0" dur="2000ms" begin="0.6s"/></path>
-</svg>
-<p style="position:absolute;left:32px;top:20px;width:720px;font-size:24px;font-weight:700">Illustration of the expected pattern, not a result</p>
-<p style="position:absolute;left:150px;top:80px;width:230px;text-align:right;font-size:24px;color:#B8481A;font-weight:700">News reports flood</p>
-<div class="toggles" style="position:absolute;left:24px;top:458px;width:740px"><button class="tg on ours" data-band="ours">Blue band: ours</button><button class="tg on aci" data-band="aci">Dashed: ACI</button><button class="mini replay" data-replay="c1">↻ Replay</button></div>
-</div>
-</div>
-<p class="pg">09</p>
-<p class="who">N.M. Ariyathilake</p>
-</section>
-
-<section id="c2-intro" data-title="Component 2: question and novelty" class="dark" data-transition="fade">
-<div class="row" style="gap:48px;align-items:center">
-<p class="cnum pop" style="--i:0;width:300px;color:#B796E0">02</p>
-<div style="width:1316px"><p class="eyebrow rise" style="--i:1;color:#B796E0;margin-bottom:12px">Component 02 · R.M.P.P. Madawela</p><h2 class="rise" style="--i:2;font-size:56px">Low-Resource Bilingual Agricultural Supply-Event Extraction</h2></div>
-</div>
-<div class="say rise" style="--i:3;margin-top:36px;background:#1E3128;border-left:10px solid #7146A8;padding:24px 36px"><p class="tag" style="color:#B796E0">RESEARCH QUESTION</p><p style="font-size:26px">How much manual labelling can LLM weak supervision with active learning save while keeping Sinhala-English event extraction close to full supervision, and does the shock index lead price changes?</p></div>
-<div class="row" style="margin-top:36px;gap:56px;align-items:flex-start">
-<table class="rise" style="--i:4;width:1000px;font-size:26px">
-<tr><th style="width:48%">Existing work</th><th style="width:52%">Where it falls short</th></tr>
-<tr><td><b>Chakraborty et al. [22]</b></td><td>English news only</td></tr>
-<tr><td><b>de Silva [28]</b></td><td>No farm event data</td></tr>
-<tr><td><b>Snorkel [29]</b></td><td>Not tested on Sinhala</td></tr>
-<tr><td><b>Zero-shot LLMs</b></td><td>Costly, weak on Sinhala</td></tr>
-</table>
-<div style="width:608px;display:flex;flex-direction:column;gap:28px">
-<p class="fade" style="--i:5;font-family:'Space Grotesk';font-size:24px;font-weight:700;letter-spacing:3px;color:#E8793A">DECISION METRICS</p>
-<div class="metric main fragment"><h3>F1 against hand labels</h3></div><div class="metric fragment"><h3>Lead time of the index</h3></div><div class="metric fragment"><h3>Cohen’s kappa</h3></div>
-</div>
-</div>
-<p class="pg">10</p>
-<p class="who">R.M.P.P. Madawela</p>
-</section>
-
-<section id="c2-method" data-title="Component 2: how it works">
-<p class="eyebrow rise" style="--i:0;color:#7146A8">Component 02 · how it works</p>
-<h2 class="rise" style="--i:1">From a Sinhala headline to a daily shock index</h2>
-<div class="row" style="margin-top:48px;gap:56px">
-<div style="width:820px;display:flex;flex-direction:column;gap:32px">
-<div class="fragment"><h3><span class="k2">1</span> · Collect news</h3><p class="small" style="font-size:26px">Sinhala and English sites, GDELT</p></div>
-<div class="fragment"><h3><span class="k2">2</span> · Gold dataset</h3><p class="small" style="font-size:26px">About 1,000 articles labelled</p></div>
-<div class="fragment"><h3><span class="k2">3</span> · Weak labels + active learning</h3><p class="small" style="font-size:26px">LLM labels; model picks what to label next</p></div>
-<div class="fragment"><h3><span class="k2">4</span> · Model and shock index</h3><p class="small" style="font-size:26px">XLM-RoBERTa → daily score per crop</p></div>
-</div>
-<div style="width:788px;display:flex;flex-direction:column;gap:20px">
-<div class="card pop" style="--i:2"><p class="tag k2">NEWS INPUT · SINHALA</p><p class="si" style="font-size:32px;line-height:1.6;color:#13201A;font-weight:700">නුවරඑළියේ ගංවතුර, එළවළු වගාවන්ට හානි</p><p class="small">“Floods in Nuwara Eliya damage vegetable crops” (example)</p></div>
-<x-shape kind="arrow-down" class="fade" style="--i:3;width:36px;height:56px;background:#7146A8;align-self:center"></x-shape>
-<div class="card pop" style="--i:4;border-color:#7146A8"><div class="cardhead"><p class="tag k2">EXTRACTED EVENT</p><button class="mini replay" data-replay="c2">↻ Replay</button></div>
-<div class="grid2" style="gap:12px 32px"><p><b style="color:#13201A">Event</b> · <span class="typed">Flood</span></p><p><b style="color:#13201A">Region</b> · <span class="typed">Nuwara Eliya</span></p><p><b style="color:#13201A">Crops</b> · <span class="typed">Vegetables</span></p><p><b style="color:#13201A">Severity</b> · <span class="typed">High</span></p></div>
-<p class="score-line" style="margin-top:8px"><b style="color:#7146A8">→ shock index for carrot and leeks rises today</b></p></div>
-</div>
-</div>
-<p class="pg">11</p>
-<p class="who">R.M.P.P. Madawela</p>
-</section>
-
-<section id="c3-intro" data-title="Component 3: question and novelty" class="dark" data-transition="fade">
-<div class="row" style="gap:48px;align-items:center">
-<p class="cnum pop" style="--i:0;width:300px;color:#E8793A">03</p>
-<div style="width:1316px"><p class="eyebrow rise" style="--i:1;color:#E8793A;margin-bottom:12px">Component 03 · A.A.P. Diwyanjalee Amarasinghe</p><h2 class="rise" style="--i:2;font-size:56px">Supply-Response-Aware Glut Early Warning and Crop Recommendation</h2></div>
-</div>
-<div class="say rise" style="--i:3;margin-top:36px;background:#1E3128;border-left:10px solid #E8793A;padding:24px 36px"><p class="tag" style="color:#E8793A">RESEARCH QUESTION</p><p style="font-size:26px">Do recommendations that account for farmers’ collective supply response reduce glut frequency and income loss compared with naive seasonal planting and individually optimal advice?</p></div>
-<div class="row" style="margin-top:36px;gap:56px;align-items:flex-start">
-<table class="rise" style="--i:4;width:1000px;font-size:26px">
-<tr><th style="width:48%">Existing work</th><th style="width:52%">Where it falls short</th></tr>
-<tr><td><b>Ezekiel [6]</b></td><td>Explains the cycle; no advice</td></tr>
-<tr><td><b>Nerlove [30]</b></td><td>No advice system</td></tr>
-<tr><td><b>Charnes and Cooper [31]</b></td><td>One farmer; price fixed</td></tr>
-<tr><td><b>DOA crop forecasts [13]</b></td><td>No glut risk for farmers</td></tr>
-</table>
-<div style="width:608px;display:flex;flex-direction:column;gap:28px">
-<p class="fade" style="--i:5;font-family:'Space Grotesk';font-size:24px;font-weight:700;letter-spacing:3px;color:#E8793A">DECISION METRICS</p>
-<div class="metric main fragment"><h3>Glut frequency at 20/50/80% uptake</h3></div><div class="metric fragment"><h3>Income and loss frequency</h3></div><div class="metric fragment"><h3>Warning precision and recall</h3></div>
-</div>
-</div>
-<p class="pg">12</p>
-<p class="who">A.A.P. Diwyanjalee Amarasinghe</p>
-</section>
-
-<section id="c3-method" data-title="Component 3: how it works">
-<p class="eyebrow rise" style="--i:0">Component 03 · how it works</p>
-<h2 class="rise" style="--i:1">Advise only when the chance of a loss is small enough</h2>
-<div class="row" style="margin-top:48px;gap:56px">
-<div style="width:820px;display:flex;flex-direction:column;gap:32px">
-<div class="fragment"><h3><span class="k3">1</span> · Harvest supply</h3><p class="small" style="font-size:26px">Seasons and area planted</p></div>
-<div class="fragment"><h3><span class="k3">2</span> · Supply-response model</h3><p class="small" style="font-size:26px">How planting reacts to past prices</p></div>
-<div class="fragment"><h3><span class="k3">3</span> · Risk-limited advice</h3><p class="small" style="font-size:26px">Advise only if <b>P(loss) ≤ α</b></p></div>
-<div class="fragment"><h3><span class="k3">4</span> · Stagger and backtest</h3><p class="small" style="font-size:26px">Spread advice; test 20–80% uptake</p></div>
-</div>
-<div class="fade loss-widget" id="lossWidget" style="--i:2;position:relative;width:788px;height:560px;background:#FBFAF6;border:2px solid #D4CFC0;border-radius:20px"></div>
-</div>
-<p class="pg">13</p>
-<p class="who">A.A.P. Diwyanjalee Amarasinghe</p>
-</section>
-
-<section id="c4-intro" data-title="Component 4: question and novelty" class="dark" data-transition="fade">
-<div class="row" style="gap:48px;align-items:center">
-<p class="cnum pop" style="--i:0;width:300px;color:#7FCBA2">04</p>
-<div style="width:1316px"><p class="eyebrow rise" style="--i:1;color:#7FCBA2;margin-bottom:12px">Component 04 · T.G.C.N. Karunathilaka</p><h2 class="rise" style="--i:2;font-size:56px">Claim-Verified Bilingual Advisory Agent</h2></div>
-</div>
-<div class="say rise" style="--i:3;margin-top:36px;background:#1E3128;border-left:10px solid #2B7A52;padding:24px 36px"><p class="tag" style="color:#7FCBA2">RESEARCH QUESTION</p><p style="font-size:26px">Does claim-level verification and repair reduce unsupported figures in Sinhala, English and code-mixed answers compared with plain and tool-using LLMs, without blocking correct answers?</p></div>
-<div class="row" style="margin-top:36px;gap:56px;align-items:flex-start">
-<table class="rise" style="--i:4;width:1000px;font-size:26px">
-<tr><th style="width:48%">Existing work</th><th style="width:52%">Where it falls short</th></tr>
-<tr><td><b>Govi Mithuru [14]</b></td><td>No live figures, no checks</td></tr>
-<tr><td><b>Farmer.Chat [19]</b></td><td>No number checks</td></tr>
-<tr><td><b>FActScore [32]</b></td><td>English text vs text</td></tr>
-<tr><td><b>RARR [33]</b></td><td>English web search only</td></tr>
-</table>
-<div style="width:608px;display:flex;flex-direction:column;gap:28px">
-<p class="fade" style="--i:5;font-family:'Space Grotesk';font-size:24px;font-weight:700;letter-spacing:3px;color:#E8793A">DECISION METRICS</p>
-<div class="metric main fragment"><h3>Unsupported claims per answer</h3></div><div class="metric fragment"><h3>Over-blocking rate</h3></div><div class="metric fragment"><h3>Range faithfulness</h3></div>
-</div>
-</div>
-<p class="pg">14</p>
-<p class="who">T.G.C.N. Karunathilaka</p>
-</section>
-
-<section id="c4-method" data-title="Component 4: how it works">
-<p class="eyebrow rise" style="--i:0;color:#2B7A52">Component 04 · how it works</p>
-<h2 class="rise" style="--i:1">Every figure is checked before it is shown</h2>
-<div class="row" style="margin-top:48px;gap:56px">
-<div style="width:820px;display:flex;flex-direction:column;gap:32px">
-<div class="fragment"><h3><span class="k4">1</span> · Language handling</h3><p class="small" style="font-size:26px">Sinhala, English, Singlish (bonchi = beans)</p></div>
-<div class="fragment"><h3><span class="k4">2</span> · Agent with tools</h3><p class="small" style="font-size:26px">Calls C1–C3; finds the best market</p></div>
-<div class="fragment"><h3><span class="k4">3</span> · Claim extractor</h3><p class="small" style="font-size:26px">Finds prices and dates (~1,500 labels)</p></div>
-<div class="fragment"><h3><span class="k4">4</span> · Verify, repair or remove</h3><p class="small" style="font-size:26px">Checked against the real tool results</p></div>
-</div>
-<div style="width:788px;display:flex;flex-direction:column;gap:16px">
-<div class="card pop" style="--i:2;padding:24px 32px"><div class="cardhead"><p class="tag k4">FARMER ASKS · SINGLISH</p><button class="mini replay" data-replay="c4">↻ Replay</button></div><p style="font-size:28px;color:#13201A;font-weight:700">“Me Maha bonchi danna hondada? Dambulle kilo ekak keeyada?”</p></div>
-<div class="card pop draft" style="--i:3;padding:24px 32px;border-color:#B8481A"><p class="tag" style="color:#B8481A">DRAFT ANSWER<span class="verdict"> · NOT SUPPORTED BY C1</span></p><p style="font-size:28px;color:#13201A">Beans at Dambulla will be <b class="claim" style="color:#B8481A">Rs 650 per kg</b>.</p></div>
-<div class="card pop repaired" style="--i:4;padding:24px 32px;border-color:#2B7A52;background:#E6F0E9"><p class="tag k4">REPAIRED ANSWER · EXAMPLE VALUES</p><p style="font-size:28px;color:#13201A">C1 forecasts <b style="color:#2B7A52">Rs 380–520 per kg</b> at harvest (90% range), with a glut warning from C3.</p></div>
-</div>
-</div>
-<p class="pg">15</p>
-<p class="who">T.G.C.N. Karunathilaka</p>
-</section>
-
-<section id="simple" data-title="Why it is research" class="dark">
-<p class="eyebrow rise" style="--i:0">“Isn’t this just an app?”</p>
-<h2 class="rise" style="--i:1;width:1600px">Four research problems, each judged by a decision metric</h2>
-<div class="grid4" style="margin-top:44px">
-<div class="card fragment" style="border-top:10px solid #2F5FB3"><p class="tag" style="color:#8DB0EC">C1</p><h3>Data that breaks during shocks</h3><p>Metric: coverage in shock weeks</p></div>
-<div class="card fragment" style="border-top:10px solid #7146A8"><p class="tag" style="color:#B796E0">C2</p><h3>A low-resource language</h3><p>Metric: F1 against labels used</p></div>
-<div class="card fragment" style="border-top:10px solid #E8793A"><p class="tag">C3</p><h3>Advice that changes the outcome</h3><p>Metric: glut frequency vs uptake</p></div>
-<div class="card fragment" style="border-top:10px solid #2B7A52"><p class="tag" style="color:#7FCBA2">C4</p><h3>Numbers in mixed-language text</h3><p>Metric: unsupported claims per answer</p></div>
-</div>
-<p class="lead fragment" style="margin-top:36px">Every method is tested against published baselines.</p>
-<p class="pg">16</p>
-<p class="who">N.M. Ariyathilake</p>
-</section>
-
-<section id="thanks" data-title="Questions" class="dark">
-<img class="bg zoom" src="assets/img/roadside.jpg" alt="Fresh carrots, leeks, lettuce and cabbage stacked by a roadside stall near a waterfall in the Sri Lankan hills">
-<div class="shade"></div>
-<p class="eyebrow rise" style="--i:0">Group KND_CDAP_IT_9</p>
-<h1 class="rise" style="--i:1;font-size:120px">Thank you.<br>Questions?</h1>
-<p class="small rise" style="--i:2;margin-top:56px;color:#E4ECE6">Supervisor Ms. Dinusha Premasiri · Co-Supervisor Ms. Sonali Jayarathne</p>
-<p class="credit" style="left:calc(128px + var(--ex))">Photo: Omar AV, CC BY 3.0, via Wikimedia Commons</p>
-</section>
-
-</main></div>
-<div id="notes" hidden><div class="nh"><span class="nt"></span><button id="notesClose" aria-label="Close notes">&#215;</button></div><div class="nb"></div></div>
-<div id="overview" hidden><div class="oh"><b>All slides</b><span>Click a slide to jump · Esc to close</span></div><div class="grid"></div></div>
-<script src="js/notes.js"></script>
-<script src="js/app.js"></script>
+<section class="photo" id="team"><div class="wrap">
+  <h2>The team</h2>
+  <div class="people" id="people"></div>
+  <p class="sup" id="sup"></p>
+  <p class="credit">Photo: Dinkum, CC BY-SA 3.0, via Wikimedia Commons (cropped)</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span id="footGroup"></span><span>IT4010 Research Project, SLIIT</span></div></footer>
+<script src="js/project.js"></script>
+<script src="js/prices.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

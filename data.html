@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data map · Vegetable Price Intelligence</title>
+<meta name="description" content="Which datasets each component uses, their parameters, and how the four parts share data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313201A'/%3E%3Cpath d='M5 23l7-13 6 9 9-6' fill='none' stroke='%23E8793A' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="data.html">
+<header class="nav" id="nav"></header>
+<main>
+<section class="head"><div class="wrap">
+  <h1>Data map</h1>
+  <p class="lead">Every dataset, the component that uses it, and what each component passes on. <span class="wide-only">Select any box to trace its links and see its parameters.</span></p>
+  <div class="mapbox wide-only">
+    <div>
+      <div class="map" id="map"></div>
+      <div class="key"><span><i></i>Goes into, or is made by</span><span><i class="back"></i>Passed to another member</span><span><i class="sq"></i>Made by the team</span></div>
+    </div>
+    <aside class="info" id="info" aria-live="polite"></aside>
+  </div>
+</div></section>
+<section class="rule" id="tree"><div class="wrap">
+  <h2>One component at a time</h2>
+  <p class="lead">Choose a member. Open any row to see its parameters, years, languages and backup.</p>
+  <div class="picks" id="tabs" style="margin-top:22px" role="group" aria-label="Component"></div>
+  <div class="tree" id="treeBox"></div>
+</div></section>
+<section class="rule" id="table"><div class="wrap">
+  <h2>All datasets, by language</h2>
+  <p class="lead">Use this table to decide which languages the system must support.</p>
+  <div class="picks" id="langPick" style="margin-top:22px" role="group" aria-label="Language"></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Datasets"><table class="grid" id="dataTable"></table></div>
+</div></section>
+<section class="dark" id="open"><div class="wrap">
+  <h2>Still to decide before the datasets are final</h2>
+  <ul class="decide" id="openList"></ul>
+</div></section>
+</main>
+<footer><div class="wrap"><span id="footGroup"></span><span>IT4010 Research Project, SLIIT</span></div></footer>
+<script src="js/project.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

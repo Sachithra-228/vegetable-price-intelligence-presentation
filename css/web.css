@@ -34,6 +34,13 @@ section aside { display: none; }
 #deck .who { right: calc(128px + var(--ex)); }
 body.idle { cursor: none; }
 
+/* way back to the project site: appears only when the mouse moves, never in full screen */
+#home { position: fixed; left: 18px; top: 18px; z-index: 10; padding: 9px 16px; border-radius: 8px; background: rgba(11,21,16,.82); color: #F7F5EE;
+  font: 600 15px/1.2 'Inter', Arial, sans-serif; text-decoration: none; transition: opacity .25s ease; }
+#home:hover, #home:focus-visible { background: #B8481A; }
+body.idle #home:not(:focus-visible) { opacity: 0; pointer-events: none; }
+:fullscreen #home { display: none; }
+
 /* ---------- progress ---------- */
 #progress { position: fixed; left: 0; top: 0; right: 0; height: 4px; background: transparent; z-index: 10; }
 #progress i { display: block; height: 100%; width: 0; background: #E8793A; transition: width .4s ease, background .4s ease; }

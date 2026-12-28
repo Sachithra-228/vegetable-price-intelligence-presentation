@@ -1,8 +1,29 @@
-# AI-Driven Vegetable Price Intelligence: TAF Evaluation Presentation
+# AI-Driven Vegetable Price Intelligence: Project Site
 
-An interactive web presentation for the TAF evaluation of group **KND_CDAP_IT_9** (IT4010). The project helps Sri Lankan vegetable farmers see the harvest-time price before they plant, and warns them about gluts.
+The website of research group **KND_CDAP_IT_9** (IT4010). The project helps Sri Lankan vegetable farmers see the harvest-time price before they plant, and warns them about gluts.
 
 It is plain HTML, CSS and JavaScript. There is no build step and nothing to install.
+
+| Page | What it shows |
+|---|---|
+| `index.html` | Home: real price chart, the four parts, languages, milestones, team |
+| `roadmap.html` | Milestones, with a branch of tasks for each member, and the first six weeks |
+| `data.html` | Data map: datasets, parameters, and what each member passes to the others |
+| `taf.html` | The 17 TAF slides. Old links such as `/#10` still open the right slide |
+
+## Update the site
+
+Almost everything on the home, roadmap and data map pages comes from **`js/project.js`**. Change it there and every page follows.
+
+| To do this | Edit |
+|---|---|
+| Set a milestone date | `milestones` → `date` (now `null`, shown as "Date to be confirmed") |
+| Move to the next milestone | `milestones` → `state`: `done`, `now` or `next` |
+| Add the panel result | `milestones` → `topic` → `result` |
+| Add slides or a report to a milestone | `milestones` → `materials`: `["Title", "file or link"]` |
+| Add or change a dataset, its parameters or languages | `datasets` |
+| Change what one member gives another | `handoffs` |
+| Close an open decision | remove its line from `open` |
 
 ## Run it
 
@@ -14,7 +35,7 @@ python -m http.server 8000
 
 Then go to http://localhost:8000.
 
-## Controls
+## Slide controls
 
 | Key | Action |
 |---|---|
@@ -66,7 +87,7 @@ Supervisor: Ms. Dinusha Premasiri · Co-Supervisor: Ms. Sonali Jayarathne
 
 All photos are from Wikimedia Commons:
 
-- `terraces.jpg`: Dinkum, CC BY-SA 3.0
+- `terraces.jpg` (and the cropped `terraces-site.webp`): Dinkum, CC BY-SA 3.0
 - `market.jpg`: Christopher, CC BY 2.0
 - `carrot-field.jpg`: Yercaud-elango, CC BY-SA 4.0
 - `roadside.jpg`: Omar AV, CC BY 3.0
@@ -74,7 +95,12 @@ All photos are from Wikimedia Commons:
 ## Files
 
 ```
-index.html        all 17 slides
+index.html, roadmap.html, data.html   project pages
+taf.html          all 17 slides
+css/site.css      design of the project pages
+js/project.js     all project facts (edit this one)
+js/site.js        draws the project pages
+js/prices.js      WFP price data for the charts
 css/deck.css      slide design
 css/web.css       player, toolbar, notes and interactive parts
 js/app.js         navigation and interactions
