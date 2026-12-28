@@ -9,30 +9,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/data.css">
 </head>
 <body data-page="data.html">
 <header class="nav" id="nav"></header>
 <main>
-<section class="head"><div class="wrap">
-  <h1>Data map</h1>
-  <p class="lead">Every dataset, the component that uses it, and what each component passes on. <span class="wide-only">Select any box to trace its links and see its parameters.</span></p>
-  <div class="mapbox wide-only">
-    <div>
-      <div class="map" id="map"></div>
-      <div class="key"><span><i></i>Goes into, or is made by</span><span><i class="back"></i>Passed to another member</span><span><i class="sq"></i>Made by the team</span></div>
-    </div>
-    <aside class="info" id="info" aria-live="polite"></aside>
+<section class="field" id="field">
+  <svg id="land" aria-hidden="true"></svg>
+  <div class="wrap dhead">
+    <h1>Data map</h1>
+    <p class="lead"><span class="wide">See where every number comes from, who uses it, and who gets it next.</span><span class="thin">How each part feeds the next. Tap one to see its datasets.</span></p>
+    <div class="picks" id="who" role="group" aria-label="Show the data of"></div>
   </div>
-</div></section>
-<section class="rule" id="tree"><div class="wrap">
-  <h2>One component at a time</h2>
-  <p class="lead">Choose a member. Open any row to see its parameters, years, languages and backup.</p>
-  <div class="picks" id="tabs" style="margin-top:22px" role="group" aria-label="Component"></div>
+  <div class="wrap mapbox">
+    <div class="map" id="map"><svg id="lines" aria-hidden="true"></svg><div id="sources"></div><div id="hill"></div></div>
+    <aside class="info" id="info" aria-live="polite" tabindex="-1"></aside>
+  </div>
+</section>
+<section id="tree"><div class="wrap">
+  <h2>One member at a time</h2>
+  <p class="lead">Open any row to see its parameters, years, languages and backup.</p>
+  <div class="picks" id="tabs" style="margin-top:22px" role="group" aria-label="Member"></div>
   <div class="tree" id="treeBox"></div>
 </div></section>
 <section class="rule" id="table"><div class="wrap">
-  <h2>All datasets, by language</h2>
-  <p class="lead">Use this table to decide which languages the system must support.</p>
+  <h2>Languages and years</h2>
+  <p class="lead">Use this table to decide which languages the system must support, and which years the sources share.</p>
   <div class="picks" id="langPick" style="margin-top:22px" role="group" aria-label="Language"></div>
   <div class="scroll" tabindex="0" role="region" aria-label="Datasets"><table class="grid" id="dataTable"></table></div>
 </div></section>
@@ -44,5 +46,6 @@
 <footer><div class="wrap"><span id="footGroup"></span><span>IT4010 Research Project, SLIIT</span></div></footer>
 <script src="js/project.js"></script>
 <script src="js/site.js"></script>
+<script src="js/data.js"></script>
 </body>
 </html>

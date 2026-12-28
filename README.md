@@ -8,7 +8,7 @@ It is plain HTML, CSS and JavaScript. There is no build step and nothing to inst
 |---|---|
 | `index.html` | Home: loading screen, price hills (real WFP prices), four small demos, languages, milestones, team |
 | `roadmap.html` | Five milestones as a growing crop, with each member's tasks as its roots, and the first six weeks |
-| `data.html` | Data map: datasets, parameters, and what each member passes to the others |
+| `data.html` | Data map: datasets flowing through the four components to the farmer, with parameters, backups, languages and years |
 | `taf.html` | The 17 TAF slides. Old links such as `/#10` still open the right slide |
 
 ## Update the site
@@ -99,7 +99,9 @@ index.html, roadmap.html, data.html   project pages
 taf.html          all 17 slides
 css/site.css      design of the project pages
 js/project.js     all project facts (edit this one)
-js/site.js        navbar and data map
+js/site.js        navbar and shared helpers
+js/data.js        data map page
+css/data.css      design of the data map page
 js/roadmap.js     roadmap page
 css/roadmap.css   design of the roadmap page
 js/home.js        home page: loading screen, price hills and demos

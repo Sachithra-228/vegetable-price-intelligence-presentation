@@ -1,10 +1,8 @@
-/* Draws the project site pages from js/project.js. The slides have their own script (app.js). */
+/* Navbar and helpers shared by the project pages. The slides have their own script (app.js). */
 (() => {
-  const P = window.PROJECT, C = P.components, ORDER = P.flow;
+  const P = window.PROJECT, C = P.components;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const code = (id) => `<span class="code ${id}" title="${C[id].title}">${id}</span>`;
-  const langText = (d) => d.lang.map((l) => P.languages[l]).join(", ");
-  const params = (list) => list.map(([n, t]) => `<li><b>${n}</b><span>${t}</span></li>`).join("");
   const page = document.body.dataset.page;
   const pad = (i) => String(i + 1).padStart(2, "0");
 
@@ -48,101 +46,5 @@
     return pick;
   }
 
-  window.SITE = { $, $$, code, picker, params };
-
-  /* ---------- data map ---------- */
-  if ($("#map")) {
-    const map = $("#map"), info = $("#info");
-    const usedBy = (d) => Object.keys(d.use);
-    map.innerHTML = `<svg aria-hidden="true"></svg>
-      <p class="colhead" style="grid-column:1">Datasets</p><p class="colhead" style="grid-column:3">Components</p><p class="colhead" style="grid-column:5">Passed to members</p>
-      <div class="col a">${P.datasets.map((d) => `<button class="node ${d.status === "build" ? "build" : ""}" data-n="${d.id}">${d.name}</button>`).join("")}</div>
-      <div class="col b">${ORDER.map((id) => `<button class="node comp ${id}" data-n="${id}"><span>${id}</span>${C[id].short}</button>`).join("")}</div>
-      <div class="col d">${P.handoffs.map((h) => `<button class="node out ${h.from}" data-n="${h.id}">${h.name}</button>`).join("")}</div>`;
-    const edges = [
-      ...P.datasets.flatMap((d) => usedBy(d).map((c) => ({ a: d.id, b: c, col: c }))),
-      ...P.handoffs.map((h) => ({ a: h.from, b: h.id, col: h.from })),
-      ...P.handoffs.flatMap((h) => h.to.map((c) => ({ a: h.id, b: c, col: h.from, back: true }))),
-    ];
-    const svg = $("svg", map), node = (id) => $(`[data-n="${id}"]`, map);
-    let sel = null;
-    function lines() {
-      const o = map.getBoundingClientRect();
-      if (!o.width) return;
-      const at = (id, right, dy = 0) => { const r = node(id).getBoundingClientRect(); return [(right ? r.right : r.left) - o.left, r.top - o.top + r.height / 2 + dy]; };
-      svg.innerHTML = `<defs>${ORDER.map((c) => `<marker id="ar${c}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--${c});stroke:none;opacity:1"/></marker>`).join("")}</defs>` +
-        edges.map((e, i) => {
-          const [x1, y1] = e.back ? at(e.a, false, 9) : at(e.a, true, e.a[0] === "C" ? -8 : 0);
-          const [x2, y2] = e.back ? at(e.b, true, 12) : at(e.b, false, e.b[0] === "h" ? -7 : 0);
-          const m = (x1 + x2) / 2;
-          return `<path data-e="${i}" class="${e.back ? "back" : ""}" style="stroke:var(--${e.col})" ${e.back || e.b[0] === "C" ? `marker-end="url(#ar${e.col})"` : ""} d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}"/>`;
-        }).join("");
-      light(sel);
-    }
-    function light(id) {
-      map.classList.toggle("live", !!id);
-      const on = new Set(id ? [id] : []), hit = new Set();
-      if (id) edges.forEach((e, i) => { if (e.a === id || e.b === id) { hit.add(i); on.add(e.a); on.add(e.b); } });
-      $$(".node", map).forEach((n) => { n.classList.toggle("on", on.has(n.dataset.n)); n.classList.toggle("sel", n.dataset.n === sel); n.setAttribute("aria-pressed", n.dataset.n === sel); });
-      $$("path[data-e]", svg).forEach((p) => p.classList.toggle("on", hit.has(+p.dataset.e)));
-    }
-    const uses = (o) => `<ul class="uses">${Object.entries(o.use).map(([c, t]) => `<li>${code(c)}<span>${t}</span></li>`).join("")}</ul>`;
-    const facts = (d) => `<dl class="facts"><dt>Languages</dt><dd>${langText(d)}</dd><dt>Years</dt><dd>${d.years}</dd><dt>Format</dt><dd>${d.format}</dd><dt>Backup</dt><dd>${d.backup}</dd></dl>${d.note ? `<p class="note">${d.note}</p>` : ""}`;
-    function show(id) {
-      const d = P.datasets.find((x) => x.id === id), h = P.handoffs.find((x) => x.id === id);
-      if (C[id]) {
-        const ins = P.datasets.filter((x) => x.use[id]).length, got = P.handoffs.filter((x) => x.to.includes(id)), gives = P.handoffs.filter((x) => x.from === id);
-        info.innerHTML = `${code(id)}<h3 style="margin-top:10px">${C[id].short}</h3><p style="margin-top:8px">${C[id].plain}</p>
-          <p class="sub">Uses</p><p>${ins} datasets${got.length ? `, plus ${got.map((g) => `${g.name.toLowerCase()} from ${g.from}`).join(", ")}` : ""}</p>
-          <p class="sub">Gives</p><p>${gives.length ? gives.map((g) => `${g.name} to ${g.to.join(" and ")}`).join("<br>") : "The final answer to the farmer"}</p>
-          <p class="sub">Settings</p><ul class="params">${params(C[id].settings)}</ul>`;
-      } else if (d) info.innerHTML = `<h3>${d.name}</h3>${uses(d)}<p class="sub">Parameters</p><ul class="params">${params(d.params)}</ul>${facts(d)}`;
-      else if (h) info.innerHTML = `<h3>${h.name}</h3><p style="margin-top:8px">Made by ${code(h.from)} ${C[h.from].member}</p><p class="sub">Given to</p>${uses(h)}<p class="sub">Planned fields</p><ul class="params">${params(h.params)}</ul><p class="note"><b>If it is late:</b> ${h.backup}</p>`;
-      else info.innerHTML = `<h3>How to read the map</h3><p style="margin-top:8px">Datasets on the left go into the four components. Each component then passes its result to other members, shown on the right.</p>
-        <p class="sub">Used by the most components</p><ul class="uses">${P.datasets.filter((x) => usedBy(x).length > 2).map((x) => `<li style="display:block"><b>${x.name}</b><br>${usedBy(x).map(code).join(" ")}</li>`).join("")}</ul>`;
-    }
-    map.addEventListener("click", (e) => {
-      const n = e.target.closest(".node");
-      sel = n && n.dataset.n !== sel ? n.dataset.n : null;
-      show(sel); light(sel);
-    });
-    map.addEventListener("pointerover", (e) => { const n = e.target.closest(".node"); if (!sel) light(n && n.dataset.n); });
-    map.addEventListener("pointerleave", () => light(sel));
-    show(null); lines();
-    new ResizeObserver(lines).observe(map);
-    document.fonts?.addEventListener("loadingdone", lines);
-
-    /* tree for one component */
-    const leaf = (name, why, share, body, id) => `<details class="leaf"><summary><b>${name}</b><span class="w">${why}</span><span class="share">${share}</span></summary><div class="in">${body}</div></details>`;
-    const wanted = new URLSearchParams(location.search).get("c");
-    picker($("#tabs"), ["C1", "C2", "C3", "C4"].map((id) => [id, `${id} · ${C[id].member}`, id]), C[wanted] ? wanted : "C1", (id) => {
-      const mine = P.datasets.filter((d) => d.use[id]);
-      const row = (d) => { const o = usedBy(d).filter((c) => c !== id); return leaf(d.name, d.use[id], o.length ? `also ${o.map(code).join("")}` : "", `<ul class="chips">${params(d.params)}</ul>${facts(d)}`); };
-      const branch = (t, rows) => (rows.length ? `<div class="branch"><h4>${t}</h4>${rows.join("")}</div>` : "");
-      const c = C[id];
-      $("#treeBox").innerHTML = `<div class="${id}"><div class="root"><div><b>${id} · ${c.member}</b><h3>${c.title}</h3><p>${c.plain}</p></div>
-        <dl>${c.settings.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}<dt>Judged by</dt><dd>${c.metric}</dd></dl></div>` +
-        branch("Data from public sources", mine.filter((d) => d.status !== "build").map(row)) +
-        branch("Data this member makes", mine.filter((d) => d.status === "build").map(row)) +
-        branch("Comes from other members", P.handoffs.filter((h) => h.to.includes(id)).map((h) => leaf(h.name, h.use[id], `from ${code(h.from)}`, `<ul class="chips">${params(h.params)}</ul><p class="note"><b>If it is late:</b> ${h.backup}</p>`))) +
-        branch("Goes to other members", P.handoffs.filter((h) => h.from === id).map((h) => leaf(h.name, h.to.map((t) => h.use[t]).join(" "), `to ${h.to.map(code).join("")}`, `<ul class="chips">${params(h.params)}</ul>`))) + `</div>`;
-    });
-
-    /* table */
-    const STATUS = { ready: ["ok", "Source checked"], build: ["", "Team will build it"], confirm: ["todo", "To confirm"] };
-    picker($("#langPick"), [["all", "All"], ...Object.entries(P.languages)], "all", (l) => {
-      $("#dataTable").innerHTML = `<thead><tr><th scope="col">Dataset</th>${["C1", "C2", "C3", "C4"].map((c) => `<th scope="col">${c}</th>`).join("")}<th scope="col">Languages</th><th scope="col">Years</th><th scope="col">Backup</th><th scope="col">Status</th></tr></thead><tbody>` +
-        P.datasets.filter((d) => l === "all" || d.lang.includes(l)).map((d) => `<tr><th scope="row">${d.name}</th>${["C1", "C2", "C3", "C4"].map((c) => `<td class="m">${d.use[c] ? code(c) : ""}</td>`).join("")}<td>${langText(d)}</td><td>${d.years}</td><td>${d.backup}</td><td class="${STATUS[d.status][0]}">${STATUS[d.status][1]}</td></tr>`).join("") + "</tbody>";
-    });
-    $("#openList").innerHTML = P.open.map(([t, d, w]) => `<li><h3>${t}</h3><p>${d}</p><small>${w}</small></li>`).join("");
-    /* data.html?d=harti opens one dataset */
-    const one = P.datasets.find((d) => d.id === new URLSearchParams(location.search).get("d"));
-    if (one && map.offsetWidth) { sel = one.id; show(sel); light(sel); }
-    else if (one) {
-      $(`#tabs [data-v="${usedBy(one)[0]}"]`).click();
-      const l = $$(".leaf").find((x) => $("b", x).textContent === one.name);
-      l.open = true; l.scrollIntoView({ block: "center" });
-    }
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  }
+  window.SITE = { $, $$, code, picker };
 })();

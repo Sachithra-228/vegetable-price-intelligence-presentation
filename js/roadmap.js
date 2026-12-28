@@ -56,12 +56,18 @@
   function drawRoots(grow) {
     if (narrow()) { roots.innerHTML = ""; return; }
     const f = field.getBoundingClientRect();
-    const top = scene.getBoundingClientRect().top - f.top;
+    const top = scene.getBoundingClientRect().top - f.top, base = cards.getBoundingClientRect().top - f.top;
     roots.setAttribute("viewBox", `0 0 ${f.width} ${f.height}`);
-    roots.innerHTML = $$(".card", cards).map((c, k) => {
-      const r = c.getBoundingClientRect(), i = who === "all" ? sel : k, x1 = X(i), y1 = top + soilY(x1) + (ROOT[i] + (i ? -1 : 8)) * size, x2 = r.left - f.left + r.width / 2, y2 = r.top - f.top, m = y1 + (y2 - y1) * .55;
-      return `<path d="M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}" stroke="${TINT[c.dataset.c]}" pathLength="1"/><circle cx="${x2}" cy="${y2}" r="5" fill="${TINT[c.dataset.c]}"/>`;
-    }).join("");
+    const line = $$(".card", cards).map((c, k) => {
+      const r = c.getBoundingClientRect(), i = who === "all" ? sel : k, x1 = X(i), y1 = top + soilY(x1) + (ROOT[i] + (i ? -1 : 8)) * size, x2 = r.left - f.left + r.width / 2, y2 = base + c.offsetTop, m = y1 + (y2 - y1) * .55;
+      return { d: `M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}`, x2, y2, tint: TINT[c.dataset.c] };
+    });
+    const old = $$("path", roots);
+    if (!grow && old.length === line.length) {      /* the page moved: keep the lines, so a growing root keeps growing */
+      line.forEach((l, i) => { old[i].setAttribute("d", l.d); const dot = old[i].nextElementSibling; dot.setAttribute("cx", l.x2); dot.setAttribute("cy", l.y2); });
+      return;
+    }
+    roots.innerHTML = line.map((l) => `<path d="${l.d}" stroke="${l.tint}" pathLength="1"/><circle cx="${l.x2}" cy="${l.y2}" r="5" fill="${l.tint}"/>`).join("");
     roots.classList.toggle("grow", !!grow && !still);
   }
 
@@ -105,7 +111,9 @@
 
   if (!still) { scene.classList.add("sprout"); setTimeout(() => scene.classList.remove("sprout"), 1900); }
   const relay = () => { drawScene(); drawRoots(); };
-  new ResizeObserver(relay).observe(field); relay();
+  let wide = 0;
+  new ResizeObserver(() => { if (field.clientWidth !== wide) { wide = field.clientWidth; relay(); } }).observe(field);
+  document.fonts?.addEventListener("loadingdone", relay);
 
   /* ================= first six weeks ================= */
   const plan = $("#plan"), LAST = 6;
